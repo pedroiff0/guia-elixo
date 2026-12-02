@@ -905,6 +905,28 @@
       color: #94a3b8;
     }
 
+
+    /* VISUAL ILUSTRADO (issue #1) */
+    .visual-hero { background:#fff; border:1px solid var(--border); border-radius:var(--radius-lg); padding:1rem; margin:1rem 0; box-shadow:var(--shadow-sm); }
+    .visual-hero h2 { font-size:1.05rem; color:var(--iff-primary); margin-bottom:0.75rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
+    .selo-coleta { display:inline-flex; align-items:center; gap:0.35rem; background:var(--warning-bg); color:var(--warning); border:1px solid #f3d27a; border-radius:20px; padding:0.25rem 0.7rem; font-size:0.78rem; font-weight:700; }
+    .passos { display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; }
+    .passo { position:relative; text-align:center; background:var(--success-bg); border-radius:var(--radius-md); padding:0.9rem 0.4rem 0.7rem; color:var(--iff-primary); font-weight:700; font-size:0.85rem; line-height:1.25; }
+    .passo .svg-icon { width:44px !important; height:44px !important; display:block; margin:0 auto 0.45rem; }
+    .passo .num { position:absolute; top:-8px; left:-6px; width:24px; height:24px; border-radius:50%; background:var(--iff-primary); color:#fff; font-size:0.8rem; display:flex; align-items:center; justify-content:center; }
+    .passo.perigo { background:var(--danger-bg); color:var(--danger); }
+    .recebe-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; }
+    .recebe-grid.g6 { grid-template-columns:repeat(6,1fr); }
+    .recebe-item { border:1px solid var(--border); background:#fff; border-radius:var(--radius-md); padding:0.65rem 0.3rem; text-align:center; font-size:0.78rem; font-weight:600; color:var(--text-main); cursor:pointer; font-family:inherit; transition:transform .15s, box-shadow .15s; }
+    .recebe-item:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .recebe-item .svg-icon { width:36px !important; height:36px !important; display:block; margin:0 auto 0.35rem; color:var(--iff-primary); }
+    .recebe-item.nao .svg-icon { color:var(--danger); }
+    .recebe-item small { display:block; font-weight:500; color:var(--text-muted); font-size:0.7rem; margin-top:0.15rem; }
+    .legenda-grid { font-size:0.78rem; color:var(--text-muted); margin:0.9rem 0 0.4rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .alerta-litio { display:flex; align-items:center; gap:0.75rem; margin-top:0.9rem; background:var(--danger-bg); border-left:5px solid var(--danger); border-radius:var(--radius-sm); padding:0.7rem 0.85rem; color:var(--danger); font-weight:700; font-size:0.9rem; }
+    .alerta-litio .svg-icon { width:36px !important; height:36px !important; flex:none; }
+    .chip-btn .svg-icon { width:15px; height:15px; }
+    @media (max-width:620px) { .recebe-grid.g6 { grid-template-columns:repeat(3,1fr); } .recebe-grid { grid-template-columns:repeat(2,1fr); } .passo { font-size:0.78rem; } }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -966,6 +988,34 @@
 
   <main class="container">
 
+
+    <!-- VISUAL ILUSTRADO (issue #1) -->
+    <section class="visual-hero" aria-label="Guia rápido ilustrado">
+      <h2>Antes de entregar <span class="selo-coleta"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Coleta prevista: fev./2027</span></h2>
+      <div class="passos">
+        <div class="passo"><span class="num">1</span><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><line x1="7" y1="8" x2="7" y2="5"/><line x1="17" y1="8" x2="17" y2="5"/><path d="M5 11h4v4H5zM15 11h4v4h-4z"/></svg>Fita nos polos</div>
+        <div class="passo perigo"><span class="num">2</span><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="4" y1="4" x2="20" y2="20"/></svg>Fora do lixo comum</div>
+        <div class="passo"><span class="num">3</span><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Leve ao PEV do IFF</div>
+      </div>
+      <div class="legenda-grid">O PEV recebe</div>
+      <div class="recebe-grid g6">
+        <button class="recebe-item" data-goto="pilhas"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>Pilhas</button>
+        <button class="recebe-item" data-goto="baterias"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/></svg>Baterias</button>
+        <button class="recebe-item" data-goto="celulares"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Celulares</button>
+        <button class="recebe-item" data-goto="informatica"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Informática</button>
+        <button class="recebe-item" data-goto="eletro"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><line x1="8" y1="6" x2="10" y2="6"/></svg>Pequenos eletros</button>
+        <button class="recebe-item" data-goto="todas"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Ver os 65 itens</button>
+      </div>
+      <div class="legenda-grid">Não vai ao PEV</div>
+      <div class="recebe-grid">
+        <button class="recebe-item nao" data-goto="especiais"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>Bateria de carro<small>loja</small></button>
+        <button class="recebe-item nao" data-goto="especiais"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3-1-5 0-8z"/></svg>Bateria estufada<small>avise o IFF</small></button>
+        <button class="recebe-item nao" data-goto="lampadas"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Lâmpadas<small>loja</small></button>
+        <button class="recebe-item nao" data-goto="especiais"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Geladeira e fogão<small>Prefeitura</small></button>
+      </div>
+      <div class="alerta-litio"><svg class="svg-icon" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Bateria de lítio perfurada pega fogo. Não abra, não amasse.</div>
+    </section>
+
     <!-- BUSCA RÁPIDA -->
     <div class="search-container" id="busca-rapida">
       <svg class="svg-icon" style="color: #64748b;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -975,13 +1025,13 @@
     <!-- CHIPS DE FILTRO POR CATEGORIA -->
     <div class="category-chips">
       <button class="chip-btn active" data-cat="todas">Todas</button>
-      <button class="chip-btn" data-cat="baterias">Baterias</button>
-      <button class="chip-btn" data-cat="pilhas">Pilhas</button>
-      <button class="chip-btn" data-cat="celulares">Celulares &amp; Telefonia</button>
-      <button class="chip-btn" data-cat="informatica">Informática &amp; Peças</button>
-      <button class="chip-btn" data-cat="eletro">Eletrodomésticos</button>
-      <button class="chip-btn" data-cat="lampadas">Lâmpadas</button>
-      <button class="chip-btn" data-cat="especiais">Fora do PEV</button>
+      <button class="chip-btn" data-cat="baterias"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/></svg>Baterias</button>
+      <button class="chip-btn" data-cat="pilhas"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>Pilhas</button>
+      <button class="chip-btn" data-cat="celulares"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Celulares &amp; Telefonia</button>
+      <button class="chip-btn" data-cat="informatica"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Informática &amp; Peças</button>
+      <button class="chip-btn" data-cat="eletro"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><line x1="8" y1="6" x2="10" y2="6"/></svg>Eletrodomésticos</button>
+      <button class="chip-btn" data-cat="lampadas"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Lâmpadas</button>
+      <button class="chip-btn" data-cat="especiais"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Fora do PEV</button>
     </div>
 
     <!-- CONTAGEM DE RESULTADOS -->
@@ -1976,6 +2026,16 @@
         chip.classList.add("active");
         currentFilter = chip.getAttribute("data-cat");
         renderItems();
+      });
+    });
+
+
+    // ATALHOS VISUAIS DO GUIA ILUSTRADO (issue #1)
+    document.querySelectorAll(".recebe-item").forEach(b => {
+      b.addEventListener("click", () => {
+        const alvo = document.querySelector('.chip-btn[data-cat="' + b.dataset.goto + '"]');
+        if (alvo) alvo.click();
+        document.getElementById("busca-rapida").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
