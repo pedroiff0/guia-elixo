@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Site estatico
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Confere arquivos, links locais e sintaxe dos scripts
+        run: |
+          test -f index.html && test -f CNAME
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          faltam = [u for u in re.findall(r'(?:href|src)="(?!https?:|#|mailto:|tel:|data:|\$)([^"?#{}]+)', html) if not pathlib.Path(u.lstrip('/') or '.').exists()]
+          assert not faltam, f'links locais quebrados: {faltam}'
+          for i, js in enumerate(re.findall(r'<script(?![^>]*(?:src=|type="(?!module|text/javascript)))[^>]*>(.*?)</script>', html, re.S)):
+              p = pathlib.Path(f'/tmp/inline{i}.js'); p.write_text(js, encoding='utf-8')
+              subprocess.run(['node', '--check', str(p)], check=True)
+          PY
